@@ -111,7 +111,8 @@ The core agent runs cyclically every hour per brand:
 
 3. **Deduplicate**: Use RAG to search historical feedback—if 85%+ semantic match found, mark as duplicate and increment counter
 
-4. **Enrich**: 
+4. **Enrich**:
+
    - Link to previous issues (if supply problem detected in 2+ brands, flag as portfolio issue)
    - Extract actionable insights (e.g., "Missing feature: users want wireless variant")
 
@@ -188,8 +189,11 @@ curl -X POST <http://localhost:8000/ingest-feedback> \
     "rating": 2
   }'
 
-# Response
+<!-- ``` -->
 
+<!-- # Response -->
+
+```bash
 {
   "feedback_id": "fb_001",
   "brand": "ThinkBrand A",
@@ -200,7 +204,6 @@ curl -X POST <http://localhost:8000/ingest-feedback> \
   "alert_status": "IMMEDIATE",
   "duplicate_of": null
 }
-```
 
 ---
 
@@ -213,7 +216,9 @@ curl -X POST <http://localhost:8000/ingest-feedback> \
 |-----------|------------|-----------|
 | LLM Orchestration | LangChain v0.1+ | Proven for agentic workflows; supports function calling |
 | LLM Provider | Google Gemini API | Cost-effective; integrated with your existing stack |
-| Vector DB | Weaviate (self-hosted) / Pinecone | Scalable semantic search; low latency for dedup |
+| Vector DB | Weaviate (self-hosted) / Pinecone | 
+
+Scalable semantic search; low latency for dedup |
 | Data Store | MongoDB | Flexible schema; scales with feedback volume |
 | API Server | FastAPI | Async-ready; fast prototyping |
 | Job Scheduler | Celery + Redis | Reliable async agent jobs at scale |

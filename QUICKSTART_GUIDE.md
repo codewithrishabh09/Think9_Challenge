@@ -103,7 +103,6 @@ uvicorn feedback_agent_poc:app --reload --host 0.0.0.0 --port 8000
 INFO:     Uvicorn running on <http://0.0.0.0:8000>
 INFO:     Application startup complete
 
-
 ## Access API
 
 ```bash
@@ -145,12 +144,10 @@ curl http://localhost:8000/cross-brand-patterns
 curl http://localhost:8000/stats
 ```
 
-#### Interactive API Docs
+### Interactive API Docs
 
 Open in your browser:
-```
-http://localhost:8000/docs
-```
+<http://localhost:8000/docs>
 
 (Swagger UI - try requests interactively)
 
@@ -159,11 +156,15 @@ http://localhost:8000/docs
 ## 📋 API ENDPOINTS REFERENCE
 
 ### 1. **Ingest Feedback**
-```
+
+<!-- ``` -->
+
 POST /ingest-feedback
-```
+
+<!-- ``` -->
 
 **Request:**
+
 ```json
 {
   "brand": "ThinkBrand A",
@@ -176,6 +177,7 @@ POST /ingest-feedback
 ```
 
 **Response:**
+
 ```json
 {
   "status": "success",
@@ -190,13 +192,13 @@ POST /ingest-feedback
 ---
 
 ### 2. **Run Agent**
-```
+
 POST /run-agent
-```
 
 Processes all mock feedback data (for demo/testing).
 
 **Response:**
+
 ```json
 {
   "status": "success",
@@ -217,12 +219,12 @@ Processes all mock feedback data (for demo/testing).
 ---
 
 ### 3. **Get Alerts**
-```
+
 GET /alerts
 GET /alerts?brand=ThinkBrand%20Toothpaste
-```
 
 **Response:**
+
 ```json
 {
   "total_alerts": 2,
@@ -243,12 +245,12 @@ GET /alerts?brand=ThinkBrand%20Toothpaste
 ---
 
 ### 4. **Get Insights**
-```
+
 GET /insights
 GET /insights?brand=ThinkBrand%20Toothpaste
-```
 
 **Response (Single Brand):**
+
 ```json
 {
   "brand": "ThinkBrand Toothpaste",
@@ -275,11 +277,11 @@ GET /insights?brand=ThinkBrand%20Toothpaste
 ---
 
 ### 5. **Get Cross-Brand Patterns**
-```
+
 GET /cross-brand-patterns
-```
 
 **Response:**
+
 ```json
 {
   "total_patterns": 1,
@@ -296,11 +298,11 @@ GET /cross-brand-patterns
 ---
 
 ### 6. **Get System Stats**
-```
+
 GET /stats
-```
 
 **Response:**
+
 ```json
 {
   "total_feedback_processed": 6,
@@ -323,16 +325,15 @@ GET /stats
 ---
 
 ### 7. **Get Single Feedback**
-```
+
 GET /feedback/{feedback_id}
-```
 
 **Example:**
-```
+
 GET /feedback/fb_20260812140530_001
-```
 
 **Response:**
+
 ```json
 {
   "feedback_id": "fb_20260812140530_001",
@@ -354,11 +355,11 @@ GET /feedback/fb_20260812140530_001
 ---
 
 ### 8. **Health Check**
-```
+
 GET /health
-```
 
 **Response:**
+
 ```json
 {
   "status": "healthy",
@@ -540,11 +541,14 @@ This is normal for the mock implementation. In production with real Gemini API, 
 
 ### Issue: Want to test with real Gemini API
 
-1. Get API key: https://makersuite.google.com/app/apikey
+1. Get API key: <https://makersuite.google.com/app/apikey>
 2. Install real dependencies:
+
    ```bash
+
    pip install google-generativeai langchain
    ```
+
 3. Uncomment the real implementations in `feedback_agent_poc.py`
 4. Set `GEMINI_API_KEY` environment variable
 5. Run server
@@ -570,16 +574,16 @@ After running the demo or calling `/run-agent`, you should see:
 3. **Start the server** - `python feedback_agent_poc.py`
 4. **Explore the API** - Try the endpoints above
 5. **Read the 30-day roadmap** - Plan for production deployment
-6. **Contact me** - rd1538350@gmail.com for questions
+6. **Contact me** - <rd1538350@gmail.com> for questions
 
 ---
 
 ## 📞 SUPPORT
 
 **Questions?** Reach out to:  
-📧 Email: rd1538350@gmail.com  
+📧 Email: <rd1538350@gmail.com>  
 📱 Phone: +91-9118358910
 
 ---
 
-**Happy testing! 🚀**
+<!-- **Happy testing! 🚀** -->

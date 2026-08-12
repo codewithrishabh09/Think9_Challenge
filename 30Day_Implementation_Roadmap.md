@@ -142,6 +142,7 @@ project/
 <!-- ``` -->
 
 **Dependencies:**
+
 ```txt
 fastapi==0.104.0
 uvicorn==0.24.0
